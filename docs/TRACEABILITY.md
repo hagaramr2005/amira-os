@@ -1,0 +1,32 @@
+# Requirements traceability
+
+Sources: HVIA Task04 PDF pages 1–10 (P), Ultimate Full Product Build attachment (U), Entire Product attachment (E), and the final user directive (F). Status was initialized before implementation and updated at release. Acceptance results and environment limitations are recorded in VERIFICATION.md.
+
+| ID and source | Expected functionality | Implementation | Acceptance test | Status |
+|---|---|---|---|---|
+| R01 P2/U2–4/E3 | Connect real schema with allowlisted read-only source, separate target and no private exports | backend/source.py, migrations/, scripts/source_grants.sql | Exercise approved schema, reject role/database mismatch, test write denial | tested on disposable PostgreSQL; operator source NOT VERIFIED |
+| R02 P3–4/U11/E4/F3 | Automated Arabic/English cleaning, nulls, duplicates, outliers, reference and manual-item checks | ai_engine/pipeline.py | Run fixture, reconcile issue counts | tested on synthetic fixtures |
+| R03 U11–13/F8–9 | Batches, checkpoint, retry/resume, dry-run, meaningful progress and history | ai_engine/pipeline.py, Studio | Retry failed job, inspect counts and history | tested, including resume and genuine browser polling |
+| R04 U11/E4/F3 | Deterministic product candidates; local Qwen assessment and strict validation | ai_engine/pipeline.py | Run offline and with real Ollama, reject invalid responses | tested, including four actual Qwen assessments on synthetic data |
+| R05 P4/U13/F9 | Human review, original source lineage, evidence, canonical map and audit | backend/app.py, Studio | Approve and reject, inspect persistence and derived analytics | tested in Chromium and PostgreSQL |
+| R06 P5/U9/E5 | Sales, invoices, average, trends, products, executives and quality | backend/analytics.py, Dashboard | Reconcile fixture dashboard numbers and filters | tested on synthetic API and Chromium |
+| R07 P5 | Collections, refunds, branches, sales representatives | backend/analytics.py, Dashboard | Reconcile each against source totals | tested for synthetic dashboard rendering and reconciliation total |
+| R08 U10/E5 | Searchable filtered/paginated products, invoice item details and mapping status | backend/app.py, Catalog | Filter, page, open details | tested in Chromium and API; in-memory pagination after bounded extraction |
+| R09 P6 | Pricing anomalies, margins, cost analysis and scenarios retaining historical facts | backend/analytics.py, business screens | Recalculate line margins and compare prices | tested for synthetic API and rendered screen; no historical cost decomposition fields |
+| R10 P7 | Customer 360, RFM, segments, repeat purchase, retention | backend/analytics.py, business screens | Recompute synthetic cohorts | partially complete: aggregate RFM and retention implemented, individual Customer 360 and recommendations missing |
+| R11 P8 | Treasury receipts, payments, refunds, discrepancies | backend/analytics.py, business screens | Reconcile recorded totals and discrepancy | partially complete: invoice-level reconciliation implemented, full treasury ledger and other cash movements missing |
+| R12 P9 | Time series baseline forecast, holdout validation, uncertainty and anomalies | backend/analytics.py, business screens | Recompute chronological holdout and alert bounds | tested simple daily sales/units baseline and holdout; no per-SKU forecast or calibrated uncertainty |
+| R13 U14/F10 | Scenario A/B, demand, price, growth, inventory and revenue | backend/analytics.py, business screens | Verify scenario results and assumptions independently | tested, including browser slider and formula |
+| R14 U15–16,19/E8/F8 | Mode, bounded API, diagnostics, setup, least privilege, local-only operation | backend/app.py, scripts and migration | Smoke, inspect real-mode grant and health | tested Linux and disposable PostgreSQL; real operator identity/deployment and Windows scripts NOT VERIFIED |
+| R15 U6–8/F1–7 | Original branding, welcome, dashboard, grouped RTL sidebar, glass and states | frontend/src | Browser desktop/tablet/mobile, keyboard and asset hash | tested in desktop, tablet and mobile Chromium |
+| R16 U7,17–18/F2,7,11–13 | Clouds, particles, aurora, depth, constellations, simulation grid, reduced motion, optional 3D | frontend/src | Inspect animation and reduced motion in browser | tested in Chromium; 3D optional and omitted; Windows device performance NOT VERIFIED |
+| R17 U20–21/F15 | Strict TS, React build, automation, Windows launch, offline demo, archive integrity | frontend/, tests, PowerShell | Build, run tests and extract archive | partially complete: builds, browser and API passed; Windows PowerShell and Docker execution NOT VERIFIED |
+| R18 P10/U22/F4,6–9 | SQL/ETL, quality report, BI, forecast, architecture/data flow/ERD, Arabic live script, Q&A and evidence | docs/, ZIP | Read docs, perform connected hero workflow | tested connected synthetic workflow; documentation and screenshots included |
+| R19 U2,19 | Inspect and reuse original Windows repository and target migrations | external repository | Inspect working tree and existing migration history | missing: original Windows repository and existing migration history unavailable |
+| R20 P2 | Full 42-table relational coverage | source.py | Map business relationships, validate all domains | missing: all 42 source tables; nine allowlisted source tables integrated |
+
+| ID and source | Expected functionality | Implementation | Acceptance test | Status |
+|---|---|---|---|---|
+| R21 follow-up | Import CSV sales and optional catalog, validate before writing, auto-start quality processing, retain independent workspaces | backend/file_import.py, backend/storage.py, frontend/src/imports.tsx | Reject bad file, import valid file, verify job and isolated reviews, reopen | tested with synthetic CSV and actual local Ollama |
+| R22 follow-up | Explain actionable results in Arabic and export issue counts and samples | frontend/src/studio.tsx, backend/app.py | Observe finished summary, request report, initiate download | tested through browser action and HTTP response; Windows file save unverified |
+| R23 follow-up | Open standalone CSV and connected PostgreSQL workflows without PowerShell scripts | START_AMIRA_OS.cmd, START_AMIRA_POSTGRES.cmd, backend/launch_real.py | Start file server and real-mode server; exercise native batch launch on Windows | app modes tested; Windows batch execution not verified |

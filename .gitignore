@@ -1,0 +1,17 @@
+﻿
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+.env
+.env.*
+!.env.example
+runtime/
+review-clean/
+review-inputs/
+upload/
+wheels/
+docs/screenshots/
+*.sqlite*
+*.db
+*.zip

@@ -1,0 +1,10 @@
+**
+!requirements.txt
+!backend
+!backend/**
+!ai_engine
+!ai_engine/**
+!frontend
+!frontend/dist
+!frontend/dist/**
+**/__pycache__/

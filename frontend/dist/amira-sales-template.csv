@@ -1,0 +1,4 @@
+﻿invoice_number,invoice_date,product_name,quantity,unit_price,sku,line_total,manual
+DEMO-001,2026-11-01,دبدوب وردى,2,100,,200,
+DEMO-002,2026-11-02,بطانية نجوم,1,135,BL-01,135,
+DEMO-002,2026-11-02,تغليف خاص,1,20,,20,true
